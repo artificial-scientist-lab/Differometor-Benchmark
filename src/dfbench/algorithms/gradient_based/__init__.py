@@ -38,6 +38,8 @@ _EXPORTS = {
     "OptaxAdan": ".optax.adan",
     "OptaxLion": ".optax.lion",
     "OptaxLAMB": ".optax.lamb",
+    "OptaxMuon": ".optax.muon",
+    "OptaxMirrorMuon": ".optax.muon",
     "OptaxNadam": ".optax.nadam",
     "OptaxNadamW": ".optax.nadamw",
     "OptaxRMSProp": ".optax.rmsprop",

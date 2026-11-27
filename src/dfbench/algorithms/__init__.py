@@ -84,6 +84,8 @@ _EXPORTS = {
     "OptaxAdan": ".gradient_based.optax.adan",
     "OptaxLion": ".gradient_based.optax.lion",
     "OptaxLAMB": ".gradient_based.optax.lamb",
+    "OptaxMuon": ".gradient_based.optax.muon",
+    "OptaxMirrorMuon": ".gradient_based.optax.muon",
     "OptaxNadam": ".gradient_based.optax.nadam",
     "OptaxNadamW": ".gradient_based.optax.nadamw",
     "OptaxRMSProp": ".gradient_based.optax.rmsprop",
