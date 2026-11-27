@@ -4,7 +4,6 @@ Tests 12.1-12.5: verify that all public API symbols are importable.
 Lazy-import regressions use fresh interpreters to avoid cached modules.
 """
 
-
 import subprocess
 import sys
 import textwrap
@@ -47,6 +46,17 @@ class TestCoreImports:
             ReSTIR,  # noqa: F401
             VAESampling,  # noqa: F401
         )
+
+    def test_muon_exports_and_ids(self):
+        from dfbench.algorithms import OptaxMirrorMuon, OptaxMuon, gradient_based
+        from dfbench.algorithms.gradient_based import optax
+
+        assert OptaxMuon is gradient_based.OptaxMuon is optax.OptaxMuon
+        assert (
+            OptaxMirrorMuon is gradient_based.OptaxMirrorMuon is optax.OptaxMirrorMuon
+        )
+        assert OptaxMuon.algorithm_str == "optax_muon"
+        assert OptaxMirrorMuon.algorithm_str == "optax_mirror_muon"
 
     # 12.4
     def test_import_problems(self):
@@ -134,7 +144,7 @@ def run_isolated(source):
 
 
 def test_package_imports_do_not_load_implementations():
-    run_isolated('''
+    run_isolated("""
         import importlib
         import importlib.abc
         import pathlib
@@ -162,11 +172,11 @@ def test_package_imports_do_not_load_implementations():
                 pass
             else:
                 raise AssertionError("Unknown attributes must raise AttributeError")
-    ''')
+    """)
 
 
 def test_shorthands_work_without_unrelated_optional_dependencies():
-    run_isolated('''
+    run_isolated("""
         import importlib.abc
         import sys
 
@@ -200,4 +210,4 @@ def test_shorthands_work_without_unrelated_optional_dependencies():
                 raise AssertionError("Requesting EvoxES must report missing dependencies")
             assert "EvoxES" not in package.__dict__
         assert algorithms.AdamGD is DirectAdam
-    ''')
+    """)
