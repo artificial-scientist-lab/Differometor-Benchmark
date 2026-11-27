@@ -23,6 +23,7 @@ temp/
 results/
 notebooks/
 .DS_Store
+codex_recipes/
 
 # IDE related
 .vscode/
